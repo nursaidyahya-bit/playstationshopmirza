@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS-Rent | Sewa PlayStation Murah & Mudah</title>
+    <style>
+        /* === RESET & VARIABEL === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #1a2035;
+            --ps-blue: #0070cc;
+            --ps-blue-hover: #005bb5;
+            --text-light: #ffffff;
+            --text-muted: #a0aec0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        /* === NAVBAR === */
+        header {
+            background-color: rgba(11, 15, 25, 0.95);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #2d3748;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--ps-blue);
+        }
+
+        .logo span {
+            color: var(--text-light);
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ps-blue);
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            margin-top: 70px;
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, #0b0f19 0%, #001f3f 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--ps-blue);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: var(--ps-blue);
+            color: var(--text-light);
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--ps-blue-hover);
+            transform: translateY(-3px);
+        }
+
+        /* === FEATURES / KEUNGGULAN === */
+        .features {
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: var(--text-light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 3px solid var(--ps-blue);
+        }
+
+        .feature-card h3 {
+            margin: 15px 0;
+            color: var(--ps-blue);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+        }
+
+        /* === KATALOG KONSOL === */
+        .catalog {
+            background-color: #0d1323;
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .console-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: left;
+            transition: transform 0.3s;
+        }
+
+        .console-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0, 112, 204, 0.2);
+        }
+
+        .console-img {
+            width: 100%;
+            height: 200px;
+            background-color: #2d3748;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #718096;
+            /* Ganti background-image di bawah ini dengan gambar asli nantinya */
+            background-image: url('https://images.unsplash.com/photo-1606144042873-7e23150b4a49?auto=format&fit=crop&q=80&w=600');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .console-img.ps4 {
+            background-image: url('https://images.unsplash.com/photo-1507457379470-08b800bebc67?auto=format&fit=crop&q=80&w=600');
+        }
+
+        .console-info {
+            padding: 25px;
+        }
+
+        .console-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            color: var(--ps-blue);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .console-info ul {
+            list-style: none;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        .console-info ul li {
+            margin-bottom: 8px;
+        }
+
+        .console-info ul li::before {
+            content: '✓';
+            color: var(--ps-blue);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background-color: #060a12;
+            padding: 40px 50px;
+            text-align: center;
+            border-top: 1px solid #2d3748;
+        }
+
+        .footer-content {
+            margin-bottom: 20px;
+        }
+
+        .footer-content p {
+            color: var(--text-muted);
+            margin: 5px 0;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links a {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .features, .catalog {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">PS<span>-Rent</span></div>
+        <nav class="nav-links">
+            <a href="#beranda">Beranda</a>
+            <a href="#keunggulan">Keunggulan</a>
+            <a href="#katalog">Katalog</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="beranda">
+        <h1>Mainkan Game Impianmu <span>Tanpa Harus Beli!</span></h1>
+        <p>Solusi sewa PlayStation 4 & PlayStation 5 termurah, terpercaya, dan langsung diantar ke depan pintu rumahmu. Nikmati akhir pekan seru bersama teman-teman!</p>
+        <a href="#katalog" class="btn">Sewa Sekarang</a>
+    </section>
+
+    <section class="features" id="keunggulan">
+        <h2 class="section-title">Mengapa Memilih Kami?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>🎮 Game Selalu Update</h3>
+                <p>Kami menyediakan berbagai pilihan game terbaru dan terpopuler yang siap kamu mainkan, baik offline maupun online.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🚚 Layanan Pesan Antar</h3>
+                <p>Tidak perlu repot keluar rumah. Kurir kami akan mengantar dan memasangkan konsol langsung di TV kamu.</p>
+            </div>
+            <div class="feature-card">
+                <h3>✨ Konsol Terawat</h3>
+                <p>Semua mesin, stik, dan kabel dicek serta dibersihkan secara rutin untuk menjamin pengalaman bermain yang maksimal.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog" id="katalog">
+        <h2 class="section-title">Pilih Konsolmu</h2>
+        <div class="catalog-grid">
+            
+            <div class="console-card">
+                <div class="console-img ps4"></div>
+                <div class="console-info">
+                    <h3>PlayStation 4 Pro</h3>
+                    <p class="price">Rp 80.000 / Hari</p>
+                    <ul>
+                        <li>Resolusi hingga 4K</li>
+                        <li>Termasuk 2 Stick Wireless</li>
+                        <li>Sudah terinstall 15+ Game Hits</li>
+                        <li>Kabel HDMI & Power lengkap</li>
+                    </ul>
+                    <a href="https://wa.me/1234567890?text=Halo%20saya%20ingin%20sewa%20PS4" target="_blank" class="btn btn-block">Booking PS4 via WA</a>
+                </div>
+            </div>
+
+            <div class="console-card">
+                <div class="console-img"></div>
+                <div class="console-info">
+                    <h3>PlayStation 5</h3>
+                    <p class="price">Rp 150.000 / Hari</p>
+                    <ul>
+                        <li>Grafis Next-Gen 4K 60FPS</li>
+                        <li>Termasuk 2 DualSense Controller</li>
+                        <li>Sudah terinstall 10+ Game PS5</li>
+                        <li>Loading super cepat (SSD)</li>
+                    </ul>
+                    <a href="https://wa.me/1234567890?text=Halo%20saya%20ingin%20sewa%20PS5" target="_blank" class="btn btn-block">Booking PS5 via WA</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="kontak">
+        <div class="footer-content">
+            <h2 style="color: var(--ps-blue); margin-bottom: 10px;">PS-Rent</h2>
+            <p>📍 Jl. Gamers Sejati No. 99, Kota Baru</p>
+            <p>📞 WhatsApp: 0812-3456-7890</p>
+            <p>🕒 Jam Operasional: 09:00 - 22:00 WIB</p>
+        </div>
+        <p style="color: #4a5568; font-size: 0.9rem; margin-top: 20px;">&copy; 2026 PS-Rent. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
